@@ -1,0 +1,31 @@
+[package]
+name = "yasmd"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.93"
+description = "Windows desktop library for managing Steam manifests, downloads and game updates"
+license = "GPL-2.0-or-later"
+
+[dependencies]
+eframe = {version="0.33", default-features=false, features=["wgpu","default_fonts"]}
+serde = {version="1",features=["derive"]}
+serde_json = "1"
+zip = {version="2",default-features=false,features=["deflate"]}
+rfd = {version="0.15",default-features=false}
+wgpu = {version="27",default-features=false,features=["dx12","wgsl"]}
+windows-sys = {version="0.59",features=["Win32_Security_Credentials","Win32_Foundation","Win32_UI_Shell","Win32_System_Diagnostics_ToolHelp","Win32_System_Threading","Win32_Storage_FileSystem","Win32_System_WindowsProgramming"]}
+image = {version="0.25",default-features=false,features=["jpeg","png"]}
+chrono = {version="0.4",default-features=false,features=["std"]}
+smd-core = {path="vendor/smd-core",default-features=false}
+tokio = {version="1",features=["rt-multi-thread"]}
+hex = "0.4"
+qrcode = {version="0.15",default-features=false}
+walkdir = "3"
+
+tempfile = "3"
+
+[profile.dev]
+strip = "symbols"
+
+[profile.release]
+strip = "symbols"
